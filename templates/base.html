@@ -81,6 +81,9 @@
         <ul class="footer-links">
           {% if club.email %}<li><a href="mailto:{{ club.email }}">{{ club.email }}</a></li>{% endif %}
           {% if club.phone %}<li><a href="tel:{{ club.phone|replace(' ', '') }}">{{ club.phone }}</a></li>{% endif %}
+          {% for s in club.contacts %}
+          <li><a href="tel:{{ s.phone|replace(' ', '') }}">{{ s.phone }}</a> <span class="muted">· {{ s.role }}</span></li>
+          {% endfor %}
           <li><a href="{{ link('contact.html') }}">Send us a message</a></li>
         </ul>
       </div>

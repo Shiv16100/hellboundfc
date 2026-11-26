@@ -75,10 +75,39 @@
 
       
       
-      <div class="card form" data-reveal>
-        <h3>Contact details coming soon</h3>
-        <p class="muted">We're setting up our club email. Until then, catch us at our next match!</p>
-      </div>
+      <form method="post" action="mailto:shiveshpandey128@gmail.com" class="card form" id="contact-form"
+            data-mode="email" data-email="shiveshpandey128@gmail.com" novalidate data-reveal>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required autocomplete="name">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            
+            <option>General</option>
+            
+            <option>Joining the Team</option>
+            
+            <option>Sponsorship</option>
+            
+            <option>Media</option>
+            
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required minlength="10"></textarea>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
       
     </div>
 
@@ -87,9 +116,12 @@
         <h3>Hellbound FC</h3>
         
         <ul class="info-list">
-          <li><span>Manager</span>Shivesh Pandey</li>
-          <li><span>Head Coach</span>Kishan Maan</li>
           
+          <li><span>Manager · Shivesh Pandey</span><a href="tel:+918009359693">+91 80093 59693</a></li>
+          
+          <li><span>Head Coach · Kishan Maan</span><a href="tel:+919621593053">+91 96215 93053</a></li>
+          
+          <li><span>Email</span><a href="mailto:shiveshpandey128@gmail.com">shiveshpandey128@gmail.com</a></li>
           
         </ul>
       </div>
@@ -126,7 +158,12 @@
       <div>
         <h4>Contact</h4>
         <ul class="footer-links">
+          <li><a href="mailto:shiveshpandey128@gmail.com">shiveshpandey128@gmail.com</a></li>
           
+          
+          <li><a href="tel:+918009359693">+91 80093 59693</a> <span class="muted">· Manager</span></li>
+          
+          <li><a href="tel:+919621593053">+91 96215 93053</a> <span class="muted">· Head Coach</span></li>
           
           <li><a href="./contact.html">Send us a message</a></li>
         </ul>

@@ -9,7 +9,7 @@ CLUB = {
     "founded": None,  # e.g. 2019
     "ground": "",  # home ground
     "city": "",
-    "email": "",
+    "email": "shiveshpandey128@gmail.com",
     "phone": "",
     # Contact form: paste a Formspree form URL (https://formspree.io/f/xxxx) to
     # receive messages by email. Without it, "Send" opens the visitor's email
@@ -45,11 +45,11 @@ for _p in PLAYERS:
 
 POSITIONS = ["Goalkeeper", "Defender", "Midfielder", "Forward"]
 
-# Manager and coach. Optional extras: "nationality", "since", "previous",
-# "licence", "bio" and "quote" – anything left out is simply not shown.
+# Manager and coach. Optional extras: "phone", "nationality", "since",
+# "previous", "licence", "bio" and "quote" – anything left out is simply not shown.
 STAFF = [
-    {"name": "Shivesh Pandey", "role": "Manager"},
-    {"name": "Kishan Maan", "role": "Head Coach"},
+    {"name": "Shivesh Pandey", "role": "Manager", "phone": "+91 80093 59693"},
+    {"name": "Kishan Maan", "role": "Head Coach", "phone": "+91 96215 93053"},
 ]
 
 for _s in STAFF:
@@ -58,6 +58,7 @@ for _s in STAFF:
 
 CLUB["manager"] = next((s["name"] for s in STAFF if s["role"] == "Manager"), "")
 CLUB["coach"] = next((s["name"] for s in STAFF if "Coach" in s["role"]), "")
+CLUB["contacts"] = [s for s in STAFF if s.get("phone")]  # shown in the footer and on the contact page
 
 # Photo albums, newest first. Each album's photos (.jpg, .jpeg, .png, .webp) and
 # videos (.mp4) live in static/img/gallery/<folder>/. "title" and "description"

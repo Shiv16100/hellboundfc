@@ -56,8 +56,12 @@
         <h3>{{ club.ground or club.name }}</h3>
         {% if club.city %}<p class="muted">{{ club.city }}</p>{% endif %}
         <ul class="info-list">
+          {% for s in club.contacts %}
+          <li><span>{{ s.role }} · {{ s.name }}</span><a href="tel:{{ s.phone|replace(' ', '') }}">{{ s.phone }}</a></li>
+          {% else %}
           <li><span>Manager</span>{{ club.manager }}</li>
           {% if club.coach %}<li><span>Head Coach</span>{{ club.coach }}</li>{% endif %}
+          {% endfor %}
           {% if club.email %}<li><span>Email</span><a href="mailto:{{ club.email }}">{{ club.email }}</a></li>{% endif %}
           {% if club.phone %}<li><span>Phone</span><a href="tel:{{ club.phone|replace(' ', '') }}">{{ club.phone }}</a></li>{% endif %}
         </ul>

@@ -34,8 +34,9 @@
     <h3>{{ s.name }}</h3>
     {% if s.bio %}<p class="muted">{{ s.bio }}</p>{% endif %}
     {% if s.quote %}<blockquote>“{{ s.quote }}”</blockquote>{% endif %}
-    {% if s.nationality or s.since or s.previous or s.licence %}
+    {% if s.phone or s.nationality or s.since or s.previous or s.licence %}
     <dl class="staff-facts">
+      {% if s.phone %}<div><dt>Phone</dt><dd><a href="tel:{{ s.phone|replace(' ', '') }}">{{ s.phone }}</a></dd></div>{% endif %}
       {% if s.nationality %}<div><dt>Nationality</dt><dd>{{ s.nationality }}</dd></div>{% endif %}
       {% if s.since %}<div><dt>At the club since</dt><dd>{{ s.since }}</dd></div>{% endif %}
       {% if s.previous %}<div><dt>Previously</dt><dd>{{ s.previous }}</dd></div>{% endif %}
