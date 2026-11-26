@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · {{ club.name }}{% endblock %}
+
+{% block content %}
+<section class="not-found">
+  <div class="container">
+    <span class="big-404">4<span class="ball" aria-hidden="true"></span>4</span>
+    <h1>Off target!</h1>
+    <p class="muted">The page you're looking for has gone wide of the post.</p>
+    <a href="{{ link('index.html') }}" class="btn btn-primary">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

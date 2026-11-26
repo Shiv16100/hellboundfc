@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "_macros.html" import player_card, staff_card, match_header, gallery_item with context %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-pitch" aria-hidden="true"></div>
+  <div class="hero-ball" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow rise">{{ [club.nickname, ('Since ' ~ club.founded) if club.founded]|select|join(' · ') or 'Official Team Website' }}</span>
+      <h1>
+        <span class="line"><span style="--d: 150ms">We are</span></span>
+        <span class="line"><span class="accent" style="--d: 300ms">{{ club.short }}</span></span>
+      </h1>
+      <p class="lead rise" style="--d: 500ms">Meet the players who wear the {{ club.name }} shirt, led by manager {{ club.manager }}{% if club.coach %} and head coach {{ club.coach }}{% endif %}.</p>
+      <div class="hero-actions rise" style="--d: 650ms">
+        <a href="#squad" class="btn btn-primary">Meet the Team</a>
+        <a href="{{ link('gallery.html') }}" class="btn btn-ghost">Match Gallery</a>
+      </div>
+    </div>
+    <div class="hero-crest" aria-hidden="true">
+      <img src="{{ url_for('static', path='img/crest.svg') }}" alt="" width="320" height="320">
+    </div>
+  </div>
+  <a href="#squad" class="scroll-cue" aria-label="Scroll to the squad"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+    <span>{{ club.name }}</span><span class="outline">{{ club.nickname or 'The Squad' }}</span>
+    <span>{{ ('Est. ' ~ club.founded) if club.founded else club.name }}</span><span class="outline">{{ club.ground or 'Match Day' }}</span>
+    <span>{{ club.name }}</span><span class="outline">{{ club.nickname or 'The Squad' }}</span>
+    <span>{{ ('Est. ' ~ club.founded) if club.founded else club.name }}</span><span class="outline">{{ club.ground or 'Match Day' }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="stats-strip">
+  <div class="container stats-grid">
+    <div class="stat" data-reveal><strong data-count="{{ totals.players }}">{{ totals.players }}</strong><span>Players</span></div>
+    <div class="stat" data-reveal style="--d: 100ms"><strong data-count="{{ totals.staff }}">{{ totals.staff }}</strong><span>Manager &amp; Coach</span></div>
+    <div class="stat" data-reveal style="--d: 200ms"><strong data-count="{{ totals.albums }}">{{ totals.albums }}</strong><span>Photo Albums</span></div>
+    <div class="stat" data-reveal style="--d: 300ms"><strong data-count="{{ totals.photos }}">{{ totals.photos }}</strong><span>Photos &amp; Videos</span></div>
+  </div>
+</section>
+
+<section class="section" id="squad">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="title-line">The Squad</h2>
+      <span class="muted">Manager: {{ club.manager }}</span>
+    </div>
+
+    <div class="filter-bar" aria-label="Filter by position" data-reveal>
+      <button class="chip active" data-filter="all">All</button>
+      {% for pos in groups %}
+      <button class="chip" data-filter="{{ pos }}">{{ pos }}s</button>
+      {% endfor %}
+    </div>
+
+    {% for pos, players in groups.items() %}
+    <div class="squad-group" data-group="{{ pos }}">
+      <h3 class="group-title" data-reveal="left">{{ pos }}s</h3>
+      <div class="grid grid-4">
+        {% for p in players %}{{ player_card(p, loop.index0 * 80) }}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section staff-section" id="staff">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="title-line">Manager &amp; Coach</h2>
+    </div>
+    <div class="grid grid-2 staff-grid">
+      {% for s in staff %}{{ staff_card(s, loop.index0 * 150) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if latest_match %}
+<section class="section gallery-preview" id="gallery">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="title-line">Latest Photos</h2>
+      <a href="{{ link('gallery.html') }}" class="link-arrow">Full gallery</a>
+    </div>
+    <div data-reveal>{{ match_header(latest_match) }}</div>
+    <div class="bento">
+      {% for photo in latest_match.photos[:5] %}{{ gallery_item(latest_match, photo, loop.index0) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container cta-inner" data-reveal>
+    <div>
+      <h2>Back {{ ('the ' ~ club.nickname|replace('The ', '')) if club.nickname else club.name }}</h2>
+      <p>Want to play, volunteer, sponsor or just say hello? We'd love to hear from you.</p>
+    </div>
+    <a href="{{ link('contact.html') }}" class="btn btn-primary">Get in Touch</a>
+  </div>
+</section>
+{% endblock %}

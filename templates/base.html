@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ club.name }}{% endblock %}</title>
+  <meta name="description" content="Official website of {{ club.name }}: the squad, manager and coach, and match photos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="{{ url_for('static', path='img/crest.svg') }}" type="image/svg+xml">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  {# (page, label, section that marks it active) #}
+  {% set nav = [
+    ("index.html", "Home", "home"),
+    ("index.html#squad", "The Team", "squad"),
+    ("index.html#staff", "Staff", None),
+    ("gallery.html", "Gallery", "gallery"),
+    ("contact.html", "Contact", "contact"),
+  ] %}
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="{{ link('index.html') }}" class="brand">
+        <img src="{{ url_for('static', path='img/crest.svg') }}" alt="" class="brand-crest" width="44" height="44">
+        <span class="brand-text">
+          <strong>{{ club.short }}</strong>
+          <small>Football Club</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          {% for page, label, key in nav %}
+            {% set active = key and key == section %}
+            <li><a href="{{ link(page) }}" class="{{ 'active' if active }}" {% if active %}aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="{{ link('index.html') }}" class="brand brand-footer">
+          <img src="{{ url_for('static', path='img/crest.svg') }}" alt="" class="brand-crest" width="52" height="52">
+          <span class="brand-text">
+            <strong>{{ club.short }}</strong>
+            <small>Football Club</small>
+          </span>
+        </a>
+        {% set about = [club.nickname, ('Est. ' ~ club.founded) if club.founded]|select|join(' · ') %}
+        {% set place = [club.ground, club.city]|select|join(', ') %}
+        <p class="muted">{{ about or 'Official team website' }}{% if place %}<br>{{ place }}{% endif %}</p>
+      </div>
+      <div>
+        <h4>Club</h4>
+        <ul class="footer-links">
+          <li><a href="{{ link('index.html') }}">Home</a></li>
+          <li><a href="{{ link('index.html#squad') }}">The Team</a></li>
+          <li><a href="{{ link('index.html#staff') }}">Manager &amp; Coach</a></li>
+          <li><a href="{{ link('gallery.html') }}">Match Gallery</a></li>
+          <li><a href="{{ link('contact.html') }}">Get in Touch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          {% if club.email %}<li><a href="mailto:{{ club.email }}">{{ club.email }}</a></li>{% endif %}
+          {% if club.phone %}<li><a href="tel:{{ club.phone|replace(' ', '') }}">{{ club.phone }}</a></li>{% endif %}
+          <li><a href="{{ link('contact.html') }}">Send us a message</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} {{ club.name }}. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+    <figure>
+      <img src="" alt="">
+      <video controls playsinline hidden></video>
+      <figcaption><span class="lb-caption"></span><span class="lb-count"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
+  <script src="{{ url_for('static', path='js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ player.name }} · {{ club.name }}{% endblock %}
+
+{% block content %}
+<section class="player-hero">
+  <div class="container player-hero-inner">
+    <div class="player-hero-avatar pop-in">
+      {% if player.photo %}
+        <img class="player-hero-photo" src="{{ url_for('static', path=player.photo) }}" alt="{{ player.name }}">
+      {% else %}
+        <span class="player-avatar xl">{{ player.initials }}</span>
+      {% endif %}
+      {% if player.number %}<span class="player-hero-number">{{ player.number }}</span>{% endif %}
+    </div>
+    <div>
+      <a href="{{ link('index.html#squad') }}" class="link-back rise">← Back to the team</a>
+      <span class="eyebrow rise" style="--d: 100ms">{{ player.role or player.position }}</span>
+      <h1 class="rise" style="--d: 200ms">{{ player.name }}</h1>
+      <dl class="bio rise" style="--d: 350ms">
+        <div><dt>Position</dt><dd>{{ player.position }}</dd></div>
+        {% if player.nationality %}<div><dt>Nationality</dt><dd>{{ player.nationality }}</dd></div>{% endif %}
+        {% if player.age %}<div><dt>Age</dt><dd>{{ player.age }}</dd></div>{% endif %}
+        {% if player.number %}<div><dt>Squad No.</dt><dd>{{ player.number }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% if player.apps is defined %}
+<section class="section">
+  <div class="container">
+    <h2 class="title-line" data-reveal>Season Stats</h2>
+    <div class="stats-grid stats-cards">
+      <div class="stat card" data-reveal><strong data-count="{{ player.apps }}">{{ player.apps }}</strong><span>Appearances</span></div>
+      {% if player.position == 'Goalkeeper' %}
+      <div class="stat card" data-reveal><strong data-count="{{ player.clean_sheets or 0 }}">{{ player.clean_sheets or 0 }}</strong><span>Clean Sheets</span></div>
+      {% else %}
+      <div class="stat card" data-reveal><strong data-count="{{ player.goals or 0 }}">{{ player.goals or 0 }}</strong><span>Goals</span></div>
+      {% endif %}
+      <div class="stat card" data-reveal><strong data-count="{{ player.assists or 0 }}">{{ player.assists or 0 }}</strong><span>Assists</span></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

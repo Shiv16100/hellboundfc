@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_hero, match_header, match_title, gallery_item with context %}
+
+{% block title %}Gallery · {{ club.name }}{% endblock %}
+
+{% block content %}
+{{ page_hero("Match Gallery", "Photos and videos from our matches and tournaments. Tap any one to view it full size.") }}
+
+<section class="section">
+  <div class="container">
+    {% if matches %}
+    <div class="filter-bar" aria-label="Filter by album" data-reveal>
+      <button class="chip active" data-filter="all">All Albums</button>
+      {% for m in matches %}
+      <button class="chip" data-filter="{{ m.folder }}">{{ match_title(m) }}</button>
+      {% endfor %}
+    </div>
+
+    {% for m in matches %}
+    <div class="gallery-group" data-group="{{ m.folder }}">
+      <div data-reveal>{{ match_header(m) }}</div>
+      <div class="masonry">
+        {% for photo in m.photos %}{{ gallery_item(m, photo, loop.index0) }}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="muted empty">No match photos yet — check back after the next game.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

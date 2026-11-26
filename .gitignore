@@ -1,0 +1,3 @@
+__pycache__/
+# Zipped copies of the gallery photos (already unpacked into the albums)
+static/img/gallery/*.zip

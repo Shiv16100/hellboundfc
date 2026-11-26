@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_hero %}
+
+{% block title %}Contact · {{ club.name }}{% endblock %}
+
+{% block content %}
+{{ page_hero("Get in Touch", "Questions about the team, joining, or sponsorship? We'd love to hear from you.") }}
+
+<section class="section">
+  <div class="container two-col contact-layout">
+    <div>
+      <div class="alert alert-success" role="status" id="contact-sent" hidden>
+        <strong>Thanks!</strong> <span></span>
+      </div>
+
+      {# With club.form_endpoint set (e.g. a Formspree URL) messages are sent there;
+         otherwise "Send" opens the visitor's email app addressed to club.email. #}
+      {% if club.form_endpoint or club.email %}
+      <form method="post" action="{{ club.form_endpoint or ('mailto:' ~ club.email) }}" class="card form" id="contact-form"
+            data-mode="{{ 'endpoint' if club.form_endpoint else 'email' }}" data-email="{{ club.email }}" novalidate data-reveal>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required autocomplete="name">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            {% for s in ["General", "Joining the Team", "Sponsorship", "Media"] %}
+            <option>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required minlength="10"></textarea>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+      {% else %}
+      <div class="card form" data-reveal>
+        <h3>Contact details coming soon</h3>
+        <p class="muted">We're setting up our club email. Until then, catch us at our next match!</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="contact-info" data-reveal="right" style="--d: 150ms">
+      <div class="card">
+        <h3>{{ club.ground or club.name }}</h3>
+        {% if club.city %}<p class="muted">{{ club.city }}</p>{% endif %}
+        <ul class="info-list">
+          <li><span>Manager</span>{{ club.manager }}</li>
+          {% if club.coach %}<li><span>Head Coach</span>{{ club.coach }}</li>{% endif %}
+          {% if club.email %}<li><span>Email</span><a href="mailto:{{ club.email }}">{{ club.email }}</a></li>{% endif %}
+          {% if club.phone %}<li><span>Phone</span><a href="tel:{{ club.phone|replace(' ', '') }}">{{ club.phone }}</a></li>{% endif %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% macro player_card(p, delay=0) %}
+<a href="{{ link('squad/' ~ p.slug ~ '.html') }}" class="player-card" data-position="{{ p.position }}" data-reveal data-tilt style="--d: {{ delay }}ms">
+  <div class="player-photo">
+    {% if p.photo %}
+      <img src="{{ url_for('static', path=p.photo) }}" alt="{{ p.name }}" loading="lazy">
+    {% else %}
+      <span class="player-avatar">{{ p.initials }}</span>
+    {% endif %}
+    {% if p.number %}<span class="player-number">{{ p.number }}</span>{% endif %}
+  </div>
+  <div class="player-info">
+    <span class="muted small">{{ p.role or p.position }}</span>
+    <h3>{{ p.name }}</h3>
+    {% if p.nationality %}<span class="small">{{ p.nationality }}</span>{% endif %}
+  </div>
+</a>
+{% endmacro %}
+
+{% macro staff_photo(s) %}
+<div class="staff-photo">
+  {% if s.photo %}
+    <img src="{{ url_for('static', path=s.photo) }}" alt="{{ s.name }}, {{ s.role }}" loading="lazy">
+  {% else %}
+    <span class="staff-initials" role="img" aria-label="{{ s.name }}">{{ s.initials }}</span>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro staff_card(s, delay=0) %}
+<article class="staff-card card" data-reveal data-tilt style="--d: {{ delay }}ms">
+  {{ staff_photo(s) }}
+  <div class="staff-info">
+    <span class="role-tag">{{ s.role }}</span>
+    <h3>{{ s.name }}</h3>
+    {% if s.bio %}<p class="muted">{{ s.bio }}</p>{% endif %}
+    {% if s.quote %}<blockquote>“{{ s.quote }}”</blockquote>{% endif %}
+    {% if s.nationality or s.since or s.previous or s.licence %}
+    <dl class="staff-facts">
+      {% if s.nationality %}<div><dt>Nationality</dt><dd>{{ s.nationality }}</dd></div>{% endif %}
+      {% if s.since %}<div><dt>At the club since</dt><dd>{{ s.since }}</dd></div>{% endif %}
+      {% if s.previous %}<div><dt>Previously</dt><dd>{{ s.previous }}</dd></div>{% endif %}
+      {% if s.licence %}<div><dt>Qualification</dt><dd>{{ s.licence }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro match_title(m) -%}
+{% if m.outcome %}{{ club.short if m.home else m.opponent }} {{ m.score_for if m.home else m.score_against }}–{{ m.score_against if m.home else m.score_for }} {{ m.opponent if m.home else club.short }}{% else %}{{ m.title }}{% endif %}
+{%- endmacro %}
+
+{% macro match_header(m) %}
+<div class="match-head">
+  <div>
+    {% set meta = [m.date.strftime('%a %d %b %Y') if m.date, m.competition, ('Home' if m.home else 'Away') if m.home is defined]|select|list %}
+    {% if meta %}<span class="muted small">{{ meta|join(' · ') }}</span>{% endif %}
+    <h3>{{ match_title(m) }}</h3>
+    {% if m.description %}<span class="muted small">{{ m.description }}</span>{% endif %}
+  </div>
+  {% if m.outcome %}<span class="outcome outcome-{{ m.outcome|lower }}">{{ m.outcome }}</span>
+  {% else %}<span class="outcome">{{ m.photos|length }} {{ 'item' if m.photos|length == 1 else 'items' }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro gallery_item(m, photo, i) %}
+{% set is_video = photo.endswith('.mp4') or photo.endswith('.webm') %}
+<a href="{{ url_for('static', path=photo) }}" class="gallery-item{{ ' is-video' if is_video }}" data-lightbox="{{ m.folder }}"
+   data-caption="{{ match_title(m) }}{{ ' · ' ~ m.date.strftime('%d %b %Y') if m.date }}" data-reveal="zoom" style="--d: {{ (i % 6) * 70 }}ms">
+  {% if is_video %}
+  <video src="{{ url_for('static', path=photo) }}#t=0.5" muted playsinline preload="metadata" aria-label="Video {{ i + 1 }} from {{ match_title(m) }}"></video>
+  <span class="gallery-zoom" aria-hidden="true">&#9654;</span>
+  {% else %}
+  <img src="{{ url_for('static', path=photo) }}" alt="Photo {{ i + 1 }} from {{ match_title(m) }}" loading="lazy">
+  <span class="gallery-zoom" aria-hidden="true">+</span>
+  {% endif %}
+</a>
+{% endmacro %}
+
+{% macro page_hero(title, subtitle="") %}
+<section class="page-hero">
+  <div class="hero-pitch" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="rise">{{ title }}</h1>
+    {% if subtitle %}<p class="rise" style="--d: 120ms">{{ subtitle }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
